@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>HTTP Learning Sandbox</title>
+    <style>
+        body { font-family: sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        section { border: 1px solid #ccc; padding: 15px; margin-bottom: 20px; border-radius: 8px; }
+        button { cursor: pointer; padding: 8px 16px; margin: 5px; }
+        .log { background: #f4f4f4; padding: 10px; border-left: 4px solid #007bff; min-height: 50px; white-space: pre-wrap;}
+        h2 { margin-top: 0; }
+        .danger { border-color: #dc3545; }
+        .safe { border-color: #28a745; }
+    </style>
+</head>
+<body>
+    <h1>HTTP Learning Sandbox</h1>
+
+    <section>
+        <h2>1. ステータスコード体験 (第2章)</h2>
+        <button onclick="fetchStatus(200)">200 OK</button>
+        <button onclick="fetchStatus(404)">404 Not Found</button>
+        <button onclick="fetchStatus(500)">500 Server Error</button>
+        <div id="status-log" class="log">待機中...</div>
+    </section>
+
+    <section>
+        <h2>2. パフォーマンスとタイムアウト (第6章)</h2>
+        <p>3秒遅延するAPIを叩きます。UX（待機中の表示）を意識してください。</p>
+        <button onclick="fetchSlow()">遅いAPIを実行</button>
+        <div id="slow-log" class="log">待機中...</div>
+    </section>
+
+    <section>
+        <h2>3. Session vs JWT (第3章)</h2>
+        <button onclick="loginSession()">Sessionでログイン (Cookie)</button>
+        <button onclick="loginJwt()">JWTでログイン (Token)</button>
+        <button onclick="checkMe()">現在の状態を確認 (/me)</button>
+        <div id="auth-log" class="log">ログインしていません</div>
+    </section>
+
+    <section>
+        <h2>4. Basic認証体験 (第4章)</h2>
+        <p>開発中のテスト環境などを隠すための簡易的な鍵です。</p>
+        <p>リンクをクリックすると、ブラウザ標準の入力画面が出ます。</p>
+        <ul>
+            <li>ID: <b>admin</b></li>
+            <li>Password: <b>password</b></li>
+        </ul>
+        <a href="/api/demo/secret" target="_blank">
+            <button>秘密のページを開く (Basic認証)</button>
+        </a>
+    </section>
+
+    <section class="danger">
+        <h2>5. 【危険】べき等性のない決済 (第5章)</h2>
+        <p>ボタンを連打してください。何度も決済されてしまいます。</p>
+        <button onclick="purchaseBad()">購入確定（連打OK）</button>
+        <div id="bad-log" class="log">残高: 10000</div>
+    </section>
+
+    <section class="safe">
+        <h2>6. 【安全】べき等性あり (Idempotency-Key)</h2>
+        <p>ボタンを連打しても、一度しか処理されません。</p>
+        <button onclick="purchaseGood()">購入確定（安全）</button>
+        <div id="good-log" class="log">残高: 10000</div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

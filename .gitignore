@@ -1,0 +1,33 @@
+# Node.js
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+
+# 環境変数や秘密情報
+.env
+.env.*
+
+# OSごとの不要ファイル
+.DS_Store
+Thumbs.db
+
+# VSCode設定
+.vscode/
+
+# ログや一時ファイル
+*.log
+*.tmp
+
+# テストカバレッジ
+coverage/
+
+# その他
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+
+# public配下の生成物（必要に応じて）
+# public/dist/
